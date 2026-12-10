@@ -24,15 +24,34 @@ body
   font-synthesis: none
 
 // One reading column: ~35 CJK characters a line instead of ~44.
+// The nav bar and every page share one column: 660px of content between
+// 20px gutters, so the avatar starts where the text starts and the last icon
+// ends where the text ends.
 #content
-  width: auto
+  width: 100%
   max-width: 700px
   padding: 104px 20px 0
   box-sizing: border-box
 
 #nav-outer .outer
-  width: auto
-  max-width: 760px
+  width: 100%
+  max-width: 700px
+  padding: 0 20px
+  box-sizing: border-box
+#nav-outer #main-nav > :last-child
+  margin-right: -15px
+// Phones hide the RSS icon (and the EN switch on some pages), so the last
+// visible control is the EN switch or the theme toggle: let each end flush
+// with the text edge without changing the 10px between them.
+@media screen and (max-width: 470px)
+  #nav-outer .main-nav-space-between
+    flex-grow: 1
+  #nav-outer .dark-mode-toggle
+    margin-right: -5px
+  #nav-outer .lang-switch
+    margin-left: 5px
+    // dark-mode.css sets this button's padding with !important.
+    padding-right: 0 !important
 
 @media screen and (max-width: 560px)
   #content
@@ -42,7 +61,7 @@ body
 // The avatar is the home link: a small round seal pressed onto the paper.
 .nav-wordmark
   margin: 0 18px 0 0
-  padding-left: 4px
+  padding-left: 0
   font-size: 0
   line-height: 1
   a
@@ -150,6 +169,9 @@ html.dark-mode .nav-avatar
   font-size: 13px
   color: var(--tm-faint)
   font-variant-numeric: tabular-nums
+  // A long title wraps; the date never does.
+  white-space: nowrap
+  flex-shrink: 0
 
 // ----- Post navigation and footer as metadata -----
 .article-nav-link-wrap, #footer, #footer a
@@ -159,3 +181,13 @@ html.dark-mode .nav-avatar
 
 .article-nav-link-wrap .article-nav-title
   color: var(--tm-soft)
+
+// ----- Header hides while reading down, returns on scroll up (after-footer.ejs) -----
+#nav-outer
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1)
+  will-change: transform
+#nav-outer.nav-hidden
+  transform: translateY(-100%)
+@media (prefers-reduced-motion: reduce)
+  #nav-outer
+    transition: none

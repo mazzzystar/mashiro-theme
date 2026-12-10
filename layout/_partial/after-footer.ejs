@@ -97,3 +97,36 @@
               }
             }
           </script>
+
+          <script>
+            // Full-screen reading: the header slides away while the reader scrolls
+            // down and comes back as soon as they scroll up. It always shows near
+            // the top of the page and while something in it has keyboard focus.
+            (function() {
+              var nav = document.getElementById('nav-outer');
+              if (!nav) return;
+              var lastY = window.scrollY, travelled = 0, ticking = false;
+              function update() {
+                ticking = false;
+                var y = window.scrollY;
+                var maxY = document.documentElement.scrollHeight - window.innerHeight;
+                // Ignore rubber-band overscroll at either end (iOS, macOS).
+                if (y < 0 || y > maxY) { lastY = Math.max(0, Math.min(y, maxY)); return; }
+                var delta = y - lastY;
+                lastY = y;
+                // Small jitters do not count; direction changes restart the count.
+                travelled = (delta > 0) === (travelled > 0) ? travelled + delta : delta;
+                if (y < nav.offsetHeight * 2 || nav.contains(document.activeElement)) {
+                  nav.classList.remove('nav-hidden');
+                } else if (travelled > 12) {
+                  nav.classList.add('nav-hidden');
+                } else if (travelled < -12) {
+                  nav.classList.remove('nav-hidden');
+                }
+              }
+              window.addEventListener('scroll', function() {
+                if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+              }, { passive: true });
+              nav.addEventListener('focusin', function() { nav.classList.remove('nav-hidden'); });
+            })();
+          </script>
