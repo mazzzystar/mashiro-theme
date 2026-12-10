@@ -5,6 +5,12 @@
       <a id="main-nav-toggle" class="nav-icon"></a>
       <% } %>
 
+        <% if (is_home()) { %>
+          <h1 class="nav-wordmark"><a href="<%- url_for('/', {relative: false}) %>"><%= config.title %></a></h1>
+        <% } else { %>
+          <div class="nav-wordmark"><a href="<%- url_for('/', {relative: false}) %>"><%= config.title %></a></div>
+        <% } %>
+
         <% for (var i in theme.menu){ %>
           <a class="main-nav-link" href="<%- url_for(theme.menu[i], {relative: false}) %>">
             <%= i %>
@@ -29,22 +35,4 @@
                     title="<%= __('rss_feed') %>"></a>
                   <% } %>
   </nav>
-</div>
-<div id="header-title">
-  <h1 id="logo-wrap">
-    <a href="<%- url_for('/', {relative: false}) %>" id="logo">
-      <%= config.title.replace(/，/g, ', ' ).replace(/；/g, '; ' ).replace(/：/g, ': ' ).replace(/！/g, '! '
-        ).replace(/‘/g, '` ' ).replace(/’/g, "' " ).replace(/“/g, ' “' ).replace(/”/g, "” " ).replace(/（/g, ' ('
-        ).replace(/）/g, ') ' ).replace(/。/g, '. ' ).replace(/？/g, '? ' ) %>
-    </a>
-  </h1>
-  <% if (theme.subtitle || config.subtitle){ %>
-    <h2 id="subtitle-wrap">
-      <a href="<%- url_for('/', {relative: false}) %>" id="subtitle">
-        <%= (theme.subtitle || config.subtitle).replace(/，/g, ', ' ).replace(/；/g, '; ' ).replace(/：/g, ': '
-          ).replace(/！/g, '! ' ).replace(/‘/g, '` ' ).replace(/’/g, "' " ).replace(/“/g, ' “' ).replace(/”/g, "” "
-          ).replace(/（/g, ' (' ).replace(/）/g, ') ' ).replace(/。/g, '. ' ).replace(/？/g, '? ' ) %>
-      </a>
-    </h2>
-    <% } %>
 </div>

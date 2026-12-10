@@ -23,7 +23,15 @@
 
           <!-- Language Switch -->
           <script>
-            let currentLang = localStorage.getItem('blog_language') || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
+            let currentLang = localStorage.getItem('blog_language') || (function () {
+              var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+              for (var i = 0; i < prefs.length; i++) {
+                var l = String(prefs[i] || '').toLowerCase();
+                if (l.indexOf('zh') === 0) return 'zh';
+                if (l.indexOf('en') === 0) return 'en';
+              }
+              return 'en';
+            })();
 
             document.addEventListener('DOMContentLoaded', function () {
               // 检查是否在首页

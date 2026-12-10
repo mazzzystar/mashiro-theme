@@ -203,10 +203,6 @@ if sidebar
   width: 38%
   margin: 2.6em auto
 
-// English posts: justified text needs hyphenation to avoid rivers
-html[lang="en"] .article-entry p
-  -webkit-hyphens: auto
-  hyphens: auto
 
 // English posts: keep the classic italic pull-quote look
 html[lang="en"] .article-entry blockquote
@@ -355,3 +351,6 @@ html[lang="en"] .article-entry blockquote
     color: color-default
   &:disabled
     cursor: default
+
+// Paper and ink (2026-12): last, so it settles every older rule it overlaps.
+@import "_partial/paper"

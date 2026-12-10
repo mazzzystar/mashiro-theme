@@ -1,23 +1,16 @@
-// themes/your-theme-name/source/css/thoughts.styl
+// Thoughts: written straight onto the page like the posts — date above,
+// a hairline between entries, the same serif as the articles (2026-12;
+// replaces the grey rounded cards set in 仿宋). Colours come from the
+// paper tokens in _partial/paper.styl; dark values in source/dark-mode.css.
 
-:root
-  --bg-color: #f0f2f5
-  --card-bg: #f9f7f7
-  --text-color: #000000
-  --timestamp-color: #7e7a7a
-  --card-border: 0px solid #e1e8ed
-
-// themes/your-theme-name/source/css/thoughts.styl
-
-// Import your main theme styles if not already done
 @import "_variables"
 @import "_partial/article"
 
 .article-type-thoughts
   .article-inner
-    max-width: 800px
+    max-width: 660px
     margin: 0 auto
-    padding: 20px
+    padding: 0
 
   .article-title
     font-size: 2.5em
@@ -25,47 +18,61 @@
     margin-bottom: 20px
 
   .thoughts-abstract
-    font-family: ChineseMono
+    font-family: inherit
     font-weight: normal
-    border-left: 4px solid #ddd
-    padding: 10px 20px
+    color: var(--tm-soft)
+    border-left: 2px solid var(--tm-rule-strong)
+    padding: 2px 16px
     margin: 20px 0
-    background-color: #f9f9f9
-    
+    background: none
+
     p
       margin: 0
       line-height: 1.6
 
   .thought
+    display: flex
+    flex-direction: column
     font-weight: normal
-    background-color: #efeeec
-    border-radius: 12px
-    padding: 15px
-    margin-bottom: 18px
-    position: relative
-
-    .thought-content
-      font-size: 17px
-      line-height: 1.6
-      margin-bottom: 20px
+    padding: 26px 0
+    margin: 0
+    border-top: 1px solid var(--tm-rule)
+    background: none
 
     .thought-timestamp
-      font-size: 14px
-      color: #7e7a7a
-      position: absolute
-      bottom: 10px
-      right: 15px
+      order: 1
+      margin-bottom: 8px
+      font-family: var(--tm-sans)
+      font-size: 12.5px
+      color: var(--tm-faint)
+      font-variant-numeric: tabular-nums
+
+    .thought-content
+      order: 2
+      margin: 0
+      font-family: inherit
+      font-size: 17.5px
+      line-height: 1.78
+      color: var(--tm-body)
+
+      > :first-child
+        margin-top: 0
+
+      > :last-child
+        margin-bottom: 0
+
+      p
+        margin: 0.6em 0
+
+  .thoughts-year-divider
+    color: var(--tm-faint)
+    font-family: var(--tm-sans)
+    font-size: 13px
 
 @media (max-width: 768px)
   .article-type-thoughts
-    .article-inner
-      padding: 10px
-
     .thought
-      padding: 10px
+      padding: 22px 0
 
       .thought-content
-        font-size: 16px
-
-      .thought-timestamp
-        font-size: 12px
+        font-size: 16.5px

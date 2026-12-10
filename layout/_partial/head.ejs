@@ -23,8 +23,7 @@
       <!-- 预加载关键资源 -->
       <link rel="preload" href="/css/style.css?v=<%= style_v() %>" as="style">
 
-      <!-- 预加载首屏字体子集，其他字体懒加载 -->
-      <link rel="preload" href="/fonts/subsets/FZSSJW.woff2?v=<%= font_file_v('FZSSJW.woff2') %>" as="font" type="font/woff2" crossorigin>
+      <!-- CJK subsets load on demand: Apple devices use the system Songti SC and never fetch them -->
       <link rel="stylesheet" href="/css/font-subset.css?v=<%= font_subset_v() %>">
 
       <!-- 条件加载 MathJax -->
@@ -139,7 +138,7 @@
 
                                               <!-- Stylesheets -->
                                               <link rel="stylesheet" href="/css/style.css?v=<%= style_v() %>">
-                                              <link rel="stylesheet" href="/dark-mode.css?v=20260718">
+                                              <link rel="stylesheet" href="/dark-mode.css?v=20261210">
 
                                                   <% if (page.mathjax) { %>
                                                   <!-- MathJax Configuration -->

@@ -47,10 +47,7 @@ if (hexo-config("title-number") == "config")
 .article-entry
   if hexo-config("title-number") == "all"
     @extend $title-number
-  @media screen
-    text-align: justify
-  @media screen and (max-width: 600px)
-    text-align: start
+  text-align: start
   @extend $base-style
   clearfix()
   .markdown-them-math-inline

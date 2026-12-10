@@ -1,0 +1,154 @@
+// ===== Paper and ink (2026-12) =====
+// The same system as tinymind.me: one warm palette, a narrower reading
+// column, a regular-weight title with quiet metadata under it, a compact
+// header, and thoughts written straight onto the page. Imported last so it
+// settles any older rule it overlaps. Dark values live in source/dark-mode.css
+// (it loads after this stylesheet).
+//
+//   ink   #141311  titles               17.6:1 on paper
+//   body  #2B2824  reading text         13.9:1
+//   soft  #595753  secondary text        6.9:1
+//   faint #837E75  dates and metadata    3.8:1 (never below 12px)
+
+:root
+  --tm-ink: #141311
+  --tm-body: #2B2824
+  --tm-soft: #595753
+  --tm-faint: #837E75
+  --tm-rule: #E8E4DB
+  --tm-rule-strong: #C9C4B8
+  --tm-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif
+
+body
+  -webkit-font-smoothing: antialiased
+  font-synthesis: none
+
+// One reading column: ~35 CJK characters a line instead of ~44.
+#content
+  width: auto
+  max-width: 700px
+  padding: 104px 20px 0
+  box-sizing: border-box
+
+#nav-outer .outer
+  width: auto
+  max-width: 760px
+
+@media screen and (max-width: 560px)
+  #content
+    padding-top: 88px
+
+// ----- Header: a small wordmark in the bar replaces the 250px masthead -----
+.nav-wordmark
+  margin: 0 26px 0 0
+  padding-left: 8px
+  font-size: 19px
+  font-weight: normal
+  line-height: 1
+  letter-spacing: 0.01em
+  a
+    color: var(--tm-ink)
+    text-decoration: none
+
+// Phones: the menu and buttons already fill the bar.
+@media screen and (max-width: 560px)
+  .nav-wordmark
+    display: none
+
+.main-nav-link
+  opacity: 1
+  color: var(--tm-soft)
+  font-size: 16.5px
+  &:hover
+    color: var(--tm-ink)
+
+#nav-outer
+  border-bottom-color: var(--tm-rule)
+
+// ----- Reading text -----
+.article-entry
+  font-size: 18.5px
+  color: var(--tm-body)
+  p, li
+    color: var(--tm-body)
+    line-height: 1.85
+  h1, h2, h3, h4
+    color: var(--tm-ink)
+  strong
+    color: var(--tm-ink)
+  a
+    color: var(--tm-ink)
+    text-decoration-color: var(--tm-rule-strong)
+    text-underline-offset: 3px
+    &:hover
+      text-decoration-color: var(--tm-ink)
+
+// ----- Title, then the date as quiet metadata -----
+.article-title
+  font-size: 38px
+  font-weight: normal
+  line-height: 1.22
+  letter-spacing: -0.01em
+  color: var(--tm-ink)
+  text-wrap: balance
+
+@media screen and (max-width: 560px)
+  .article-title
+    font-size: 30px
+
+.article-meta
+  margin: 14px 0 34px
+
+.article-date
+  float: none
+  margin: 0
+  font-family: var(--tm-sans)
+  font-size: 13px
+  font-weight: normal
+  line-height: 1.4
+  color: var(--tm-faint)
+  font-variant-numeric: tabular-nums
+
+// ----- Home index: year, title, dotted leader, date -----
+.archive-year-wrap
+  font-size: 22px
+  margin: 2.2em 0 0.7em
+
+.archive-year
+  font-weight: normal
+  color: var(--tm-faint)
+
+.archive-article-inner
+  padding: 7px 0
+
+.archive-article-header
+  align-items: baseline
+
+.archive-article-title
+  color: var(--tm-ink)
+  font-size: 17.5px
+  line-height: 1.5
+  &:hover
+    color: var(--tm-soft)
+
+.archive-article-line
+  height: auto
+  align-self: center
+  margin: 0 12px
+  border-bottom: 1px dotted var(--tm-rule-strong)
+  transform: translateY(2px)
+
+.archive-article-date
+  font-family: var(--tm-sans)
+  font-size: 13px
+  color: var(--tm-faint)
+  font-variant-numeric: tabular-nums
+
+// ----- Post navigation and footer as metadata -----
+.article-nav-link-wrap, #footer, #footer a
+  font-family: var(--tm-sans)
+  font-size: 13px
+  color: var(--tm-faint)
+
+.article-nav-link-wrap .article-nav-title
+  color: var(--tm-soft)
