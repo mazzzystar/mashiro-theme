@@ -1,5 +1,5 @@
 <article id="<%= post.layout %>-<%= post.slug %>" class="h-entry article article-type-<%= post.layout %>"
-  data-lang="<%= post.language || 'zh' %>" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  data-lang="<%= post.language || 'zh' %>">
   <div class="article-inner">
     <%- partial('post/gallery') %>
       <% if (post.link || post.title){ %>
@@ -13,7 +13,7 @@
           </div>
           <%- partial('toc') %>
             <div class="e-content article-entry<% if (theme[" title-number"]=="config" && post["title-number"]==true) {
-              %> article-with-titlenum<% } %>" itemprop="articleBody">
+              %> article-with-titlenum<% } %>">
                 <% if (post.excerpt && index){ %>
                   <%- post.excerpt %>
                     <% if (theme.excerpt_link){ %>
@@ -35,8 +35,7 @@
                 <% } %>
                   <% if (post.comments && theme.valine.enable && theme.valine.appId && theme.valine.appKey ){ %>
                     <a href="<%- url_for(post.path, {relative: false}) %>#comments" class="article-comment-link">
-                      <span class="post-comments-count valine-comment-count" data-xid="<%- url_for(post.path, {relative: false}) %>"
-                        itemprop="commentCount"></span>
+                      <span class="post-comments-count valine-comment-count" data-xid="<%- url_for(post.path, {relative: false}) %>"></span>
                       <%= __('comment') %>
                     </a>
                     <% } %>

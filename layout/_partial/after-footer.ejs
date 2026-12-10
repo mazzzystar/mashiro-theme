@@ -4,19 +4,36 @@
 
           <!-- Dark Mode Toggle -->
           <script>
+            // Light or dark follows the system unless the reader chose the other
+            // one with the toggle. A choice that matches the system is not stored,
+            // so the page keeps following the system (e.g. macOS switching at dusk).
             (function() {
-              var darkMode = localStorage.getItem('dark_mode');
-              if (darkMode === null) {
-                darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-              } else {
-                darkMode = darkMode === 'true';
+              var media = window.matchMedia('(prefers-color-scheme: dark)');
+              function stored() {
+                var value = localStorage.getItem('dark_mode');
+                return value === null ? null : value === 'true';
               }
-              if (darkMode) document.documentElement.classList.add('dark-mode');
+              function apply(dark) {
+                document.documentElement.classList.toggle('dark-mode', dark);
+              }
+              var darkMode = stored();
+              if (darkMode === null) darkMode = media.matches;
+              apply(darkMode);
+
+              function onSystemChange(event) {
+                if (stored() === null) {
+                  darkMode = event.matches;
+                  apply(darkMode);
+                }
+              }
+              if (media.addEventListener) media.addEventListener('change', onSystemChange);
+              else if (media.addListener) media.addListener(onSystemChange);
 
               window.toggleDarkMode = function() {
                 darkMode = !darkMode;
-                document.documentElement.classList.toggle('dark-mode', darkMode);
-                localStorage.setItem('dark_mode', darkMode);
+                apply(darkMode);
+                if (darkMode === media.matches) localStorage.removeItem('dark_mode');
+                else localStorage.setItem('dark_mode', darkMode);
               };
             })();
           </script>

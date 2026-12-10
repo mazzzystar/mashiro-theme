@@ -1,19 +1,19 @@
 <article id="<%= page.layout %>-" class="h-entry article article-type-<%= page.layout %>"
-    data-lang="<%= page.language || 'zh' %>" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    data-lang="<%= page.language || 'zh' %>">
     <div class="article-inner">
         <header class="article-header">
-            <h1 class="p-name article-title" itemprop="headline name">
+            <h1 class="p-name article-title">
                 <%= page.title %>
             </h1>
         </header>
         <div class="article-meta">
             <a href="" class="article-date">
-                <time class="dt-published" datetime="<%= date_xml(page.date) %>" itemprop="datePublished">
+                <time class="dt-published" datetime="<%= date_xml(page.date) %>">
                     <%= date(page.date) %>
                 </time>
             </a>
         </div>
-        <div class="e-content article-entry" itemprop="articleBody">
+        <div class="e-content article-entry">
             <%- page.content %>
         </div>
         <footer class="article-footer">

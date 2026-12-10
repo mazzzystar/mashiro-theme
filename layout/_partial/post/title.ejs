@@ -1,19 +1,19 @@
 <% if (typeof post !=='undefined' ){ %>
   <% if (post.link){ %>
-    <h3 itemprop="name">
-      <a class="<%= class_name %>" href="<%- url_for(post.link, {relative: false}) %>" target="_blank" itemprop="url">
+    <h3>
+      <a class="<%= class_name %>" href="<%- url_for(post.link, {relative: false}) %>" target="_blank">
         <%= post.title %>
       </a>
     </h3>
     <% } else if (post.title){ %>
       <% if (index){ %>
-        <h3 itemprop="name">
+        <h3>
           <a class="<%= class_name %>" href="<%- url_for(post.path, {relative: false}) %>">
             <%= post.title %>
           </a>
         </h3>
         <% } else { %>
-          <h1 class="<%= class_name %>" itemprop="headline name">
+          <h1 class="<%= class_name %>">
             <%= post.title %>
           </h1>
           <% } %>

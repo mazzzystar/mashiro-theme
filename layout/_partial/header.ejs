@@ -6,9 +6,9 @@
       <% } %>
 
         <% if (is_home()) { %>
-          <h1 class="nav-wordmark"><a href="<%- url_for('/', {relative: false}) %>"><%= config.title %></a></h1>
+          <h1 class="nav-wordmark"><a href="<%- url_for('/', {relative: false}) %>"><img class="nav-avatar" src="<%- url_for('/avatar.jpg', {relative: false}) %>" alt="<%= config.title %>" width="30" height="30"></a></h1>
         <% } else { %>
-          <div class="nav-wordmark"><a href="<%- url_for('/', {relative: false}) %>"><%= config.title %></a></div>
+          <div class="nav-wordmark"><a href="<%- url_for('/', {relative: false}) %>"><img class="nav-avatar" src="<%- url_for('/avatar.jpg', {relative: false}) %>" alt="<%= config.title %>" width="30" height="30"></a></div>
         <% } %>
 
         <% for (var i in theme.menu){ %>

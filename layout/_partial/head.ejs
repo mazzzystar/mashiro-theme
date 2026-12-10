@@ -59,10 +59,10 @@
                     + '/' + page.month; } else if (is_year()){ title +=': ' + page.year; } } else if (is_category()){
                     title='Category: ' + page.category; } else if (is_tag()){ title='Tag: ' + page.tag; } else if
                     (page.title) { title=page.title; } else { title=config.title; } var description='' ; if
-                    (page.description) { description=page.description; } else if (page.excerpt) {
+                    (page.description) { description=page.description; } else if (page.abstract) { description=page.abstract; } else if (page.excerpt) {
                     description=strip_html(page.excerpt); } else if (page.content) {
                     description=strip_html(page.content); } else { description=config.description || ''; }
-                    description=description.replace(/\s+/g, ' ').trim().substring(0, 150).trim(); var keywords='' ; if (page.keywords) {
+                    description=description.replace(/\s+/g, ' ').trim(); if (is_home()) { description='Personal blog of Ke Fang featuring articles on AI, technology, and personal thoughts in both English and Chinese.'; } else if (!page.description && description.length > 150) { var cut=description.substring(0, 150); var space=cut.lastIndexOf(' '); description=(space > 110 ? cut.substring(0, space) : cut).trim() + '…'; } var keywords='' ; if (page.keywords) {
                     keywords=page.keywords; } else if (page.tags && page.tags.length) {
                     keywords=page.tags.map(function(tag) { return tag.name; }).join(','); } function getFullUrl(path) {
                     if (path.startsWith('http')) return path; return config.url + (path.startsWith('/') ? '' : '/' ) +
@@ -79,6 +79,9 @@
                     </title>
                     <meta name="viewport" content="width=device-width, initial-scale=1">
                     <meta name="author" content="<%= config.author %>">
+                    <link rel="author" href="<%= config.url %>/about/">
+                    <link rel="me" href="https://github.com/mazzzystar">
+                    <link rel="me" href="https://x.com/<%= config.social_media.twitter_username %>">
                     <% if (is_home()) { %>
                       <meta name="description"
                         content="Personal blog of Ke Fang featuring articles on AI, technology, and personal thoughts in both English and Chinese.">
@@ -108,7 +111,7 @@
                                   <meta property="og:url" content="<%= pageUrl %>">
                                   <meta property="og:image" content="<%= fullImageUrl %>">
                                   <meta property="og:description" content="<%= description %>">
-                                  <meta property="og:site_name" content="<%= config.title %>">
+                                  <meta property="og:site_name" content="<%= config.site_name || config.title %>">
                                   <meta property="og:locale" content="<%= currentLocale %>">
                                   <meta property="article:author" content="<%= config.author %>">
                                   <% if (keywords) { %>
@@ -166,38 +169,47 @@
                                                     src="/js/mathjax/tex-mml-chtml.js"></script>
                                                   <% } %>
 
-                                                  <!-- Structured Data -->
-                                                  <% if (is_post()) { %>
-                                                    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "<%= pageUrl %>"
-      },
-      "headline": "<%= title %>",
-      "description": "<%= description %>",
-      "author": {
-        "@type": "Person",
-        "name": "<%= config.author %>"
-      },
-      "datePublished": "<%= page.date.toISOString() %>",
-      "dateModified": "<%= page.updated ? page.updated.toISOString() : page.date.toISOString() %>",
-      "inLanguage": "<%= (page.language === 'en') ? 'en' : 'zh-CN' %>",
-      "keywords": "<%= keywords %>",
-      "image": "<%= fullImageUrl %>",
-      "publisher": {
-        "@type": "Organization",
-        "name": "<%= config.title %>",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "<%= getFullUrl('favicon.jpg') %>"
-        }
-      }
-    }
-    </script>
-                                                    <% } %>
+                                                  <!-- Structured Data: one Person (the author and publisher) referenced by every page. -->
+                                                  <%
+                                                    var decode = function (text) {
+                                                      return String(text || '').replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(+n); })
+                                                        .replace(/&#x([0-9a-f]+);/gi, function (_, n) { return String.fromCharCode(parseInt(n, 16)); })
+                                                        .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+                                                    };
+                                                    var personId = config.url + '/#person';
+                                                    var person = {
+                                                      '@type': 'Person', '@id': personId, name: config.author, alternateName: [config.site_name, 'Mazzystar'].filter(Boolean),
+                                                      url: config.url + '/about/',
+                                                      sameAs: ['https://x.com/' + config.social_media.twitter_username, 'https://github.com/mazzzystar']
+                                                    };
+                                                    var jsonLd = null;
+                                                    if (is_post()) {
+                                                      jsonLd = {
+                                                        '@context': 'https://schema.org', '@type': 'BlogPosting',
+                                                        mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+                                                        headline: decode(title), description: decode(description),
+                                                        author: person, publisher: { '@id': personId },
+                                                        datePublished: page.date.toISOString(),
+                                                        dateModified: page.updated ? page.updated.toISOString() : page.date.toISOString(),
+                                                        inLanguage: page.language === 'en' ? 'en' : 'zh-CN',
+                                                        keywords: keywords || undefined, image: fullImageUrl
+                                                      };
+                                                    } else if (is_home()) {
+                                                      jsonLd = {
+                                                        '@context': 'https://schema.org', '@type': 'WebSite', '@id': config.url + '/#website',
+                                                        url: config.url + '/', name: config.site_name || config.title, alternateName: [config.title, config.author, 'Mazzystar'], description: decode(description),
+                                                        inLanguage: ['zh-CN', 'en'], publisher: person
+                                                      };
+                                                    } else if (page.path && /^about\//.test(page.path)) {
+                                                      jsonLd = {
+                                                        '@context': 'https://schema.org', '@type': 'ProfilePage', url: pageUrl,
+                                                        mainEntity: person
+                                                      };
+                                                    }
+                                                  %>
+                                                  <% if (jsonLd) { %>
+                                                    <script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script>
+                                                  <% } %>
 
                                                       <!-- Dark mode FOUC prevention -->
                                                       <script>

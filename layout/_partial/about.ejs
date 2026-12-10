@@ -1,4 +1,4 @@
-<article id="<%= post.layout %>-<%= post.slug %>" class="h-entry article article-type-<%= post.layout %>" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+<article id="<%= post.layout %>-<%= post.slug %>" class="h-entry article article-type-<%= post.layout %>">
   <div class="article-inner" id="about-inner">
     <%- partial('post/gallery') %>
     <% if (post.link || post.title){ %>
@@ -6,7 +6,7 @@
         <%- partial('post/title', {class_name: 'p-name article-title'}) %>
       </header>
     <% } %>
-    <div class="e-content article-entry" itemprop="articleBody">
+    <div class="e-content article-entry">
       <% if (post.excerpt && index){ %>
         <%- post.excerpt %>
         <% if (theme.excerpt_link){ %>
