@@ -66,7 +66,10 @@
                     keywords=page.keywords; } else if (page.tags && page.tags.length) {
                     keywords=page.tags.map(function(tag) { return tag.name; }).join(','); } function getFullUrl(path) {
                     if (path.startsWith('http')) return path; return config.url + (path.startsWith('/') ? '' : '/' ) +
-                    path; } var image=page.cover_image || (config.social_media &&
+                    path; } var firstImage=null; if (is_post() && !page.cover_image && page.content) { var imgRe=/<img\b[^>]*\bsrc="([^"]+)"/gi, imgMatch;
+                    while ((imgMatch=imgRe.exec(page.content))) { if (/\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(imgMatch[1])) { firstImage=imgMatch[1]; break; } } }
+                    // Share image: the post's cover_image, else its first picture, else the site default.
+                    var image=page.cover_image || firstImage || (config.social_media &&
                     config.social_media.default_image) || '/favicon.jpg' ; var
                     fullImageUrl=getFullUrl(image); var pageUrl=full_url_for(page.path || '/'); let currentLocale=page.lang ||
                     page.language || config.language || 'en' ; if (currentLocale==='zh' ) currentLocale='zh_CN' ; else
