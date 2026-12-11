@@ -95,7 +95,18 @@
               if (switchBtn) {
                 switchBtn.textContent = currentLang === 'zh' ? 'EN' : '中文';
               }
+              syncRssLink();
             }
+
+            // The RSS icon offers the feed in the reader's language; a post's
+            // icon is fixed to the post's own language (data-fixed).
+            function syncRssLink() {
+              var link = document.getElementById('nav-rss-link');
+              if (link && !link.hasAttribute('data-fixed')) {
+                link.href = currentLang === 'en' ? link.getAttribute('data-rss-en') : link.getAttribute('data-rss-zh');
+              }
+            }
+            document.addEventListener('DOMContentLoaded', syncRssLink);
           </script>
 
           <script>

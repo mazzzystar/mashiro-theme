@@ -31,8 +31,10 @@
 
                 <!-- RSS icon -->
                 <% if (theme.rss){ %>
-                  <a id="nav-rss-link" class="nav-icon" href="<%- url_for(theme.rss) %>"
-                    title="<%= __('rss_feed') %>"></a>
+                  <% var navRssEn = is_post() && theme.rss_en && String(page.language || page.lang || '').toLowerCase().indexOf('en') === 0; %>
+                  <a id="nav-rss-link" class="nav-icon" href="<%- url_for(navRssEn ? theme.rss_en : theme.rss) %>"
+                    title="<%= __('rss_feed') %>"<% if (is_post()) { %> data-fixed<% } %>
+                    data-rss-zh="<%- url_for(theme.rss) %>" data-rss-en="<%- url_for(theme.rss_en || theme.rss) %>"></a>
                   <% } %>
   </nav>
 </div>

@@ -48,12 +48,16 @@
           <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
           <!-- RSS Feed -->
-          <% if (config.feed && config.feed.path) { %>
-            <link rel="alternate" type="application/atom+xml" title="<%= config.title %>"
-              href="<%- url_for(config.feed.path) %>">
-            <% } else if (theme.rss) { %>
-              <%- feed_tag(theme.rss) %>
-                <% } %>
+          <%# One feed per language (scripts/feed-by-language.js): a post offers its own
+              language's feed; other pages offer both. %>
+          <% if (theme.rss) { var pageLang = String(page.language || page.lang || '').toLowerCase(); %>
+            <% if (!is_post() || pageLang.indexOf('en') !== 0) { %>
+            <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for(theme.rss) %>">
+            <% } %>
+            <% if (theme.rss_en && (!is_post() || pageLang.indexOf('en') === 0)) { %>
+            <link rel="alternate" type="application/atom+xml" title="<%= config.author %> (English)" href="<%- url_for(theme.rss_en) %>">
+            <% } %>
+          <% } %>
 
                   <% var title='' ; if (is_archive()){ title='Archives' ; if (is_month()){ title +=': ' + page.year
                     + '/' + page.month; } else if (is_year()){ title +=': ' + page.year; } } else if (is_category()){
