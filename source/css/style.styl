@@ -80,8 +80,14 @@ body
 .mobile-nav-on
   overflow: hidden
 
+// The page shell: at least one screen tall, so a short page keeps its footer
+// at the bottom of the screen, and otherwise as tall as its content.
+// It used to be exactly one screen tall (height: 100%) with the article
+// overflowing it. A browser that shrank the article's box to fit that screen
+// then laid the footer out at the bottom of the first screen, on top of the
+// text. Nothing in the column may give up height either.
 #wrap
-  height: 100%
+  min-height: 100%
   width: 100%
   position: absolute
   top: 0
@@ -93,6 +99,8 @@ body
   flex-direction: column
   .mobile-nav-on &
     left: 50%
+  > *
+    flex-shrink: 0
 
 if sidebar and sidebar isnt bottom
   #main
