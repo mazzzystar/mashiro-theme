@@ -64,10 +64,17 @@
       p
         margin: 0.6em 0
 
+  // A year opens with its number as a heading on the left, and the hairline
+  // of its first entry underlines it. (Until 2027-01 it was a small label
+  // centred between two rules, which sat right on top of that hairline.)
   .thoughts-year-divider
-    color: var(--tm-faint)
-    font-family: var(--tm-sans)
-    font-size: 13px
+    margin: 68px 0 18px
+    font-family: inherit
+    font-size: 32px
+    font-weight: normal
+    line-height: 1.2
+    color: var(--tm-ink)
+    font-variant-numeric: lining-nums
 
 @media (max-width: 768px)
   .article-type-thoughts
@@ -76,3 +83,7 @@
 
       .thought-content
         font-size: 16.5px
+
+    .thoughts-year-divider
+      margin: 54px 0 16px
+      font-size: 28px
